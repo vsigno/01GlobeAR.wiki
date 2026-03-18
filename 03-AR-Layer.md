@@ -1,12 +1,12 @@
 In Augmented Reality development, there are two main approaches:
 
-- Markerless AR (SLAM-based) – This uses Simultaneous Localization and Mapping to understand the environment without predefined visual references. It tracks surfaces, planes, and features in real time to anchor digital content.
+- Markerless AR (SLAM-based) – This uses Simultaneous Localisation and Mapping to understand the environment without predefined visual references. It tracks surfaces, planes, and features in real time to anchor digital content.
 
 - Marker-based AR – This uses an image (a "marker") as a proxy or target. When the camera detects the marker, the 3D content is placed relative to it.
 
 In this workshop, we will focus on the marker-based approach, specifically using 8th Wall, a powerful WebAR library that allows AR experiences to run directly in the browser—no app installation required.
 
-- In the same folder if the `index.html` create a new file `vite.config.js` with the following content
+- In the same folder, if the `index.html` create a new file `vite.config.js` with the following content
 
 ```js
 // vite.config.js
@@ -19,14 +19,14 @@ export default {
 }
 ```
 
-- We also need to prepare the image that is going to be use as a target for the WebAR experience. Using an online resource [https://8thwallimagetarget.pratikmane.tech/](https://8thwallimagetarget.pratikmane.tech/) it is possible to generate the required JSON file and image needed for the marker. In this example we are going to use the [Connected Environments Postcard Image Front](https://raw.githubusercontent.com/vsigno/publicResources/main/images/CE-Postcard.jpg). 
+- We also need to prepare the image that is going to be used as a target for the WebAR experience. Using an online resource [https://8thwallimagetarget.pratikmane.tech/](https://8thwallimagetarget.pratikmane.tech/) it is possible to generate the required JSON file and image needed for the marker. In this example, we are going to use the [Connected Environments Postcard Image Front](https://raw.githubusercontent.com/vsigno/publicResources/main/images/CE-Postcard.jpg). 
 
-- Drop the image in the website, give the name `image-target-1` and press `Generate Image Target`. A series of images will be generate together with a JSON file. Download the zip and put the content in the `public` folder   
+- Drop the image in the website, give the name `image-target-1` and press `Generate Image Target`. A series of images will be generated together with a JSON file. Download the zip and put the content in the `public` folder   
 
 ![Marker Generation](https://github.com/vsigno/01GlobeAR/blob/main/assets/img/wall-marker2.jpg)
 
 > [!TIP]
-> any project structure will work, however it is a good practice to organise the image targets in a dedicated folder. This makes your project cleaner and easier to extend if you add more targets later. In this workshop, we will place the image markers in `public/image-targets/`
+> Any project structure will work; it is a good practice to organise the image targets in a dedicated folder. This makes your project cleaner and easier to extend if you add more targets later. In this workshop, we will place the image markers in `public/image-targets/`
 
 - Open the `index.html` file and change the content with
 
@@ -102,7 +102,7 @@ const imageTargetPipelineModule = () => {
 
     anchor = new THREE.Group() //the container for the model 3D
     scene.add(anchor)
-    // Hide the anchor until image target is detected.
+    // Hide the anchor until the image target is detected.
     anchor.visible = false
 
     // Create a simple cube
@@ -125,8 +125,8 @@ const imageTargetPipelineModule = () => {
 // Places content over image target
   const showTarget = ({detail}) => {
     console.log(detail.name);
-    // When the image target named is detected, show 3D model.
-    // This string must match the name of the image target in the json file.
+    // When the image target named is detected, show the 3D model.
+    // This string must match the name of the image target in the JSON file.
     if (detail.name === 'target_1') {
       anchor.position.copy(detail.position)
       
@@ -175,7 +175,7 @@ const onxrloaded = async () => {
     console.log(imageTargets);
 
     XR8.XrController.configure({
-      imageTargetData: imageTargets, //need an array of json. This can be pass manually (e.g. ["./terget_1.json","./terget_2.json"]) or using the loadImageTargetsFromJson above
+      imageTargetData: imageTargets, //need an array of JSON. This can be passed manually (e.g. ["./terget_1.json","./terget_2.json"]) or using the loadImageTargetsFromJson above
       disableWorldTracking: true // set true to skip SLAM if desired
     })
 
@@ -206,7 +206,7 @@ const onxrloaded = async () => {
 
 // Show loading screen before the full XR library has been loaded.
 const load = () => { XRExtras.Loading.showLoading({onxrloaded}); }
-window.XR8 ? onxrloaded() : window.addEventListener('xrloaded', onxrloaded, { once: true })
+window.XR8 ? onxrloaded(): window.addEventListener('xrloaded', onxrloaded, { once: true })
 
 if (window.XRExtras) {
   load()
@@ -241,8 +241,8 @@ async function loadImageTargetsFromJson(url) {
 }
 ```
 
-We can now test the application. Start the `Vite` server if is not already running using `npm run dev`
+We can now test the application. Start the `Vite` server if it is not already running using `npm run dev`
 
-the WebAR app will try to access the camera of your laptop (allow the access if asked) and once the target image is in view, you should be able to see a cube appearing in its centre
+The WebAR app will try to access the camera of your laptop (allow the access if asked), and once the target image is in view, you should be able to see a cube appearing in its centre
 
-![Cube marker](https://github.com/vsigno/00Globe/blob/main/assets/img/cubear.jpg)
+![Cube marker](https://github.com/vsigno/01GlobeAR/blob/main/assets/img/cubear.jpg)
