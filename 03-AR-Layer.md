@@ -23,7 +23,7 @@ export default {
 
 - Drop the image in the website, give the name `image-target-1` and press `Generate Image Target`. A series of images will be generate together with a JSON file. Download the zip and put the content in the `public` folder   
 
-![Marker Generation](img/wall-marker2.jpg)
+![Marker Generation](https://github.com/vsigno/01GlobeAR/blob/main/assets/img/wall-marker2.jpg)
 
 > [!TIP]
 > any project structure will work, however it is a good practice to organise the image targets in a dedicated folder. This makes your project cleaner and easier to extend if you add more targets later. In this workshop, we will place the image markers in `public/image-targets/`
@@ -84,7 +84,7 @@ h1 {
 }
 ```
 
-- and finally we can change the `main.js`
+- and finally, we can change the `main.js`
 
 ```js
 import './style.css'
