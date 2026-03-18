@@ -13,4 +13,4 @@ authors: Valerio Signorelli -->
 - Query and interact with the map's features
 - Build and publish your website
 
-![Final Result ](https://github.com/vsigno/00Globe/blob/main//assets/img/globearc.jpg)
+![Final Result ](https://github.com/vsigno/00Globe/blob/main/assets/img/globearc.jpg)
