@@ -5,8 +5,6 @@ tags: 8thwall, webar, globe, HTML, JavaScript, 2025-2026
 status: Published
 authors: Valerio Signorelli -->
 
-# 00 Home
-
 ### This workshop will show you how to:
 
 - Create interactive visualisations using WebAR and [8thWall](https://8thwall.org/)
