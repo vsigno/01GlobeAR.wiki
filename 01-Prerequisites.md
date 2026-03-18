@@ -4,7 +4,7 @@
 - [Node.js LTS and NPM](https://nodejs.org/en)
 - [Free GitHub Account](https://github.com/) (Optional for publishing)
 - [8th Wall engine](https://github.com/8thwall/engine)
-- [Connected Environments Postcard Image Front Rotate](https://raw.githubusercontent.com/vsigno/publicResources/main/images/CE-Postcard.jpg)
+- [Connected Environments Postcard Image Front Rotate](https://raw.githubusercontent.com/vsigno/publicResources/main/images/CE-Postcard-Rotate.jpg)
 
 ### Languages used:
 
