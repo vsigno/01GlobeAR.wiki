@@ -288,7 +288,7 @@ const initXrScene = async ({scene, camera, renderer}) => {// Make the function a
 let globeIMG='https://upload.wikimedia.org/wikipedia/commons/c/c3/Solarsystemscope_texture_2k_earth_daymap.jpg'
   Globe = new ThreeGlobe()
   .globeImageUrl(globeIMG)
-  .polygonsData(countries.features.filter(d => d.properties.ISO_A2 !== 'AQ'))
+  .polygonsData(countries.features.filter)
   .polygonCapColor(() => 'rgba(200, 0, 0, 0.6)')
   .polygonSideColor(() => 'rgba(0, 100, 0, 0.4)')
   .polygonStrokeColor(() => '#111')
